@@ -1,0 +1,13 @@
+{
+  "name": "linkloopx-seo",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Account-free SEO audits, release comparisons and Search Console analysis for AI agents",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "demo": "node examples/demo.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

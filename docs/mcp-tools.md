@@ -1,0 +1,77 @@
+# LinkLoopX MCP tools: public contract
+
+Remote server: `https://llx-mcp.automatorx.ai/mcp` (Streamable HTTP, OAuth 2.1 with PKCE, Protected Resource Metadata
+at `/.well-known/oauth-protected-resource/mcp`). Clients can register dynamically or with a Client ID Metadata
+Document.
+
+Tool input schemas are served by the server itself (`tools/list`) and are the source of truth. This page describes
+behaviour and compatibility, not internal rules.
+
+## Conventions
+
+- Every result is JSON. Most include `next_action`, a stable string telling the agent what to do next.
+- Errors: `{ "code", "message", "retryable", "next_action"? , "details"? }`. Codes are stable; messages may change.
+- Common codes: `insufficient_scope`, `legal_acceptance_required`, `not_found` (also returned for other people's
+  resources), `validation_failed`, `ownership_required`, `site_access_not_declared`, `ownership_not_verified`, `evaluation_stale`, `evidence_off_site`,
+  `unknown_niche`, `website_already_registered`, `domain_owned_by_another_account`, `hosted_platform_subdomain`.
+
+## Website access
+
+Read `next_action` from `get_website_status` for each site. Only `verify_ownership` calls for a domain
+challenge. A server that accepts declared access can return `submit_website_evaluation` while ownership
+is still pending. The optional `access_allowed` field describes publishing access independently of
+verified ownership. See the [onboarding decisions](../skills/linkloopx-seo/references/marketplace.md#follow-the-selected-sites-access-policy).
+
+## Tools
+
+| Tool | Scope | Purpose |
+|---|---|---|
+| `get_account` | account:read | Get LinkLoopX account |
+| `get_marketplace_rules` | account:read | Get marketplace rules |
+| `list_niches` | account:read | List niches |
+| `list_websites` | marketplace:read | List my websites |
+| `get_website_status` | marketplace:read | Get website status |
+| `register_website` | marketplace:write | Register a website |
+| `get_ownership_instructions` | marketplace:read | Get ownership verification instructions |
+| `check_ownership` | marketplace:write | Check website ownership |
+| `get_evaluation_criteria` | marketplace:write | Start a website evaluation |
+| `submit_website_evaluation` | marketplace:write | Submit a website evaluation |
+| `list_link_targets` | marketplace:read | List link targets |
+| `add_link_target` | marketplace:write | Add a link target |
+| `update_link_target` | marketplace:write | Update a link target |
+| `remove_link_target` | marketplace:write | Remove a link target |
+| `create_backlink_request` | marketplace:write | Create a backlink request |
+| `list_requests` | marketplace:read | List my backlink requests |
+| `cancel_request` | marketplace:write | Cancel a request |
+| `find_opportunities` | marketplace:read | Find publishing opportunities |
+| `reserve_opportunity` | marketplace:write | Reserve an opportunity |
+| `list_reservations` | marketplace:read | List my reservations |
+| `release_reservation` | marketplace:write | Release a reservation |
+| `submit_placement` | marketplace:write | Submit a published placement |
+| `get_submission` | marketplace:read | Get submission status |
+| `request_recheck` | marketplace:write | Recheck a submission or placement |
+| `list_contributions` | marketplace:read | List my contributions |
+| `list_received_backlinks` | marketplace:read | List received backlinks |
+| `get_placement` | marketplace:read | Get a placement |
+| `get_credits` | marketplace:read | Get website credits |
+| `subscribe_opportunities` | marketplace:write | Join the waiting queue |
+| `unsubscribe_opportunities` | marketplace:write | Leave the waiting queue |
+| `subscribe_paid_availability` | marketplace:write | Get notified about paid placements |
+| `get_referral_status` | marketplace:read | Referral status |
+| `get_onboarding_status` | marketplace:read | Onboarding checklist |
+| `get_reputation` | marketplace:read | Website reliability |
+| `create_checkout_link` | marketplace:read | Prepare a credit purchase or a paid placement order |
+| `get_authority_offers` | marketplace:read | Higher-tier paid placement offers |
+| `list_orders` | marketplace:read | Paid placement orders |
+| `get_order_status` | marketplace:read | Paid order status and report |
+| `list_assignments` | marketplace:read | Paid placements assigned to me |
+| `decline_assignment` | marketplace:write | Decline a paid assignment |
+| `list_purchases` | marketplace:read | Credit purchases and receipts |
+| `get_receipt` | marketplace:read | Purchase receipt |
+| `create_dispute` | marketplace:write | Report a problem |
+| `get_dispute_status` | marketplace:read | Support case status |
+
+## Compatibility
+
+Breaking changes to tool names, required inputs or error codes get a new major version and a deprecation period.
+New optional fields and new tools are added without notice.

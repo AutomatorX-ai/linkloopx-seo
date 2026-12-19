@@ -1,0 +1,4 @@
+interface:
+  display_name: "LinkLoopX SEO"
+  short_description: "Audit pages, compare releases and explain traffic changes"
+  default_prompt: "Use $linkloopx-seo to find the most important SEO issue on my site, show the evidence and suggest an edit I can verify."
