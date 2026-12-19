@@ -1,9 +1,13 @@
-LinkLoopX Team · v0.2.0
+LinkLoopX Team · v0.3.0
 
-This edition follows each website’s verification requirements. Access to publish on a site is separate from verified ownership.
+Backlink exchange is now the default workflow in Claude and Codex.
 
-- Earn credits by publishing relevant links and spend credits to request placements.
-- Compare SEO audits across releases and investigate click changes with Search Console CSV exports.
-- Plan content refreshes and internal links.
+- Connect your account, choose your website and follow its assessment steps.
+- Review relevant publishing opportunities, reservations and credit balances.
+- Edit a placement brief and review the credit cost before approving a request.
+- Track pending requests and verified backlinks.
 
-Download the skill ZIP or follow the installation guides in the README. Standalone SEO tools work without an account.
+Compensated followed links can carry search penalties. Review each placement before participating.
+SEO audits, release comparisons, Search Console CSV analysis and editorial tools still work without an account.
+
+Download the skill ZIP below or follow the setup guides in the README.

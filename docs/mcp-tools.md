@@ -22,6 +22,13 @@ challenge. A server that accepts declared access can return `submit_website_eval
 is still pending. The optional `access_allowed` field describes publishing access independently of
 verified ownership. See the [onboarding decisions](../skills/linkloopx-seo/references/marketplace.md#follow-the-selected-sites-access-policy).
 
+## Editorial briefs
+
+Send the approved `brief` (up to 4,000 characters) and `purpose` (10–500 characters) with
+`create_backlink_request`. The optional `editorial_draft` on a link target is a starting point.
+Read `brief` from `find_opportunities` before reserving and `guidance.brief` after reservation.
+Older servers may omit generated drafts. Prepare the brief locally in that case.
+
 ## Tools
 
 | Tool | Scope | Purpose |

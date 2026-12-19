@@ -1,8 +1,9 @@
 {
   "name": "linkloopx-seo",
-  "version": "0.2.0",
+  "version": "0.3.0",
+  "author": "LinkLoopX Team",
   "private": true,
-  "description": "Account-free SEO audits, release comparisons and Search Console analysis for AI agents",
+  "description": "LinkLoopX backlink exchange for AI agents, with standalone SEO audits, release comparisons and Search Console analysis",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=20" },
